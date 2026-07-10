@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MagmaBot | Ultimate Discord Companion</title>
+    <style>
+        :root {
+            --bg-main: #0f1115;
+            --bg-card: #161920;
+            --accent: #5865F2;
+            --accent-hover: #4752C4;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            background: rgba(22, 25, 32, 0.7);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        /* Hero Section */
+        header {
+            padding: 10rem 2rem 6rem;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #f3f4f6, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s, transform 0.2s;
+            margin: 0.5rem;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255,255,255,0.05);
+        }
+
+        /* Main Content Container */
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Features Grid */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 100fr));
+            gap: 1.5rem;
+            margin-bottom: 5rem;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.02);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            margin-bottom: 0.75rem;
+            color: var(--text-main);
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Interactive Command Section */
+        .command-section {
+            background-color: var(--bg-card);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 5rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            padding: 0.6rem 1.2rem;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 6px;
+            white-space: nowrap;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background-color: rgba(88, 101, 242, 0.15);
+            color: var(--text-main);
+        }
+
+        .command-list {
+            display: none;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 100fr));
+            gap: 1rem;
+        }
+
+        .command-list.active {
+            display: grid;
+        }
+
+        .cmd-item {
+            background: rgba(0,0,0,0.2);
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 3px solid var(--accent);
+        }
+
+        .cmd-name {
+            font-weight: bold;
+            font-family: monospace;
+            color: #2ecc71;
+            margin-bottom: 0.25rem;
+        }
+
+        .cmd-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* Responsive Layout adjustments */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            nav { padding: 1rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">🛡️ System Bot</div>
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#commands">Commands</a>
+            <a href="https://discord.com/developers/applications" target="_blank">Developer Portal</a>
+        </div>
+    </nav>
+
+    <header>
+        <h1>Next-Gen Server Administration</h1>
+        <p>A high-performance multiprocessor Discord module handling modern moderation tools, live utility engines, roleplay features, and an integrated persistent database economy system.</p>
+        <a href="YOUR_BOT_INVITE_LINK_HERE" class="btn" target="_blank">Add to Discord</a>
+        <a href="#commands" class="btn btn-secondary">Explore Commands</a>
+    </header>
+
+    <main>
+        <section id="features" class="features">
+            <div class="card">
+                <h3>⚡ Flat Architecture</h3>
+                <p>Engineered entirely on optimized flat execution trees, ensuring fast reaction metrics and absolute zero memory clutter on lightweight cloud servers.</p>
+            </div>
+            <div class="card">
+                <h3>💼 Integrated Economy</h3>
+                <p>Features structural JSON transaction tables allowing profiles to work, pay, beg, rob, and wager stakes globally safely.</p>
+            </div>
+            <div class="card">
+                <h3>🔒 Safe Isolation</h3>
+                <p>Equipped with instant channel-wide locks, user timeouts, custom permission-isolated mutes, and structured warnings.</p>
+            </div>
+        </section>
+
+        <section id="commands" class="command-section">
+            <h2 style="margin-bottom: 1.5rem;">Interactive Systems Guide</h2>
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab(event, 'mod')">🛡️ Moderation</button>
+                <button class="tab-btn" onclick="switchTab(event, 'eco')">💰 Economy</button>
+                <button class="tab-btn" onclick="switchTab(event, 'rp')">🎭 Roleplay</button>
+                <button class="tab-btn" onclick="switchTab(event, 'util')">⚙️ Utility & Fun</button>
+            </div>
+
+            <!-- Mod Tab -->
+            <div id="mod" class="command-list active">
+                <div class="cmd-item"><div class="cmd-name">/mod ban</div><div class="cmd-desc">Permanently bans a user.</div></div>
+                <div class="cmd-item"><div class="cmd-name">/mod kick</div><div class="cmd-desc">Kicks a member out of the server.</div></div>
+                <div class="cmd-item"><div class="cmd-name">/mod clear</div><div class="cmd-desc">Mass-deletes messages up to 100.</div></div>
+                <div class="cmd-item"><div class="cmd-name">/mod mute</div><div class="cmd-desc">Applies isolated custom mute role.</div></div>
+                <div class="cmd-item"><div class="cmd-name">/mod timeout</div><div class="cmd-desc">Imposes native Discord timeout.</div></div>
+                <div class="cmd-item"><div class="cmd-name">/mod lock</div><div class="cmd-desc">Freezes channel messaging permissions.</div></div>
+                <div class="cmd-item"><div class="cmd-name">/mod warn</div><div class="cmd-desc">Appends infraction record into JSON DB.</div></div>
+            </div>
+
+            <!-- Eco Tab -->
+            <div id="eco" class="command-list">
+                <div class="cmd-item"><div class="cmd-name">/eco balance</div><div class="cmd-desc">Displays wallet credit metrics.</div></div>
+                <div class="cmd-item"><div class="cmd-name">/eco work</div><div class="cmd-desc">Executes hour-cooldown shifts for payouts.</div></div>
+                <div class="cmd-item"><div class="cmd-name">/eco daily</div><div class="cmd-desc">Claims 250 native credit allowance.</div></div>
+                <div class="cmd-item"><div class="cmd-name">/eco pay</div><div class="cmd-desc">Transfers wallet assets between members.</div></div>
+                <div class="cmd-item"><div class="cmd-name">/eco slots</div><div class="cmd-desc">Wagers credits on randomized rows.</div></div>
+                <div class="cmd-item"><div class="cmd-name">/eco rob</div><div class="cmd-desc">Attempts safe robbery against targets.</div></div>
+            </div>
+
+            <!-- RP Tab -->
+            <div id="rp" class="command-list">
+                <div class="cmd-item"><div class="cmd-name">/rp hug</div><div class="cmd-desc">Sends dynamic hugging animation text.</div></div>
+                <div class="cmd-item"><div class="cmd-name">/rp slap</div><div class="cmd-desc">Delivers a randomized impact narrative.</div></div>
+                <div class="cmd-item"><div class="cmd-name">/rp punch</div><div class="cmd-desc">Triggers combat action text parameters.</div></div>
+                <div class="cmd-item"><div class="cmd-name">/rp cuddle</div><div class="cmd-desc">Executes comforting target output.</div></div>
+                <div class="cmd-item"><div class="cmd-name">/rp bite</div><div class="cmd-desc">Chomps target user with custom alerts.</div></div>
+            </div>
+
+            <!-- Utility Tab -->
+            <div id="util" class="command-list">
+                <div class="cmd-item"><div class="cmd-name">/utility ping</div><div class="cmd-desc">Evaluates library engine latency.</div></div>
+                <div class="cmd-item"><div class="cmd-name">/utility avatar</div><div class="cmd-desc">Outputs clear target user avatar link.</div></div>
+                <div class="cmd-item"><div class="cmd-name">/utility user</div><div class="cmd-desc">Tracks account creation timeline maps.</div></div>
+                <div class="cmd-item"><div class="cmd-name">/fun cat</div><div class="cmd-desc">Fetches live pictures from remote web APIs.</div></div>
+                <div class="cmd-item"><div class="cmd-name">/fun rps</div><div class="cmd-desc">Plays real-time Rock Paper Scissors matches.</div></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 System Bot Ecosystem. Run securely via Wispbyte Clusters.</p>
+    </footer>
+
+    <script>
+        function switchTab(evt, categoryId) {
+            const lists = document.getElementsByClassName("command-list");
+            for (let i = 0; i < lists.length; i++) {
+                lists[i].classList.remove("active");
+            }
+            const tabs = document.getElementsByClassName("tab-btn");
+            for (let i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove("active");
+            }
+            document.getElementById(categoryId).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
+</body>
+</hSystem   <script>
+        function switchTab(evt, categoryId) {
+            const lists = document.getElementsByClassName("command-list");
+            for (let i = 0; i < lists.length; i++) {
+                lists[i].classList.remove("active");
+            }
+            const tabs = document.getElementsByClassName("tab-btn");
+            for (let i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove("active");
+            }
+            document.getElementById(categoryId).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
+</body>
+  </html>
+              
